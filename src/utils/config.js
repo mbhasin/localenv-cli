@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+import { randomBytes } from "crypto";
 
 const CONFIG_FILE = '.localenv.json'
 const RUNTIME_FILE = '.localenv.runtime.json'
@@ -36,14 +37,23 @@ export function writeRuntime(state, dir = process.cwd()) {
   fs.writeFileSync(runtimePath, JSON.stringify(state, null, 2))
 }
 
-export function buildConfig({ name, splitView = true, services }) {
+// Generate a short stable id — 8 hex chars, enough to be unique locally
+function generateProjectId() {
+  return randomBytes(4).toString('hex')
+}
+
+export function buildConfig({ name, splitView = true, services, id }) {
   return {
+    // Preserve existing id if re-initialising, otherwise mint a new one.
+    // This is the stable key used by the global registry — survives renames
+    // and path moves as long as the .localenv.json file travels with the project.
+    id: id || generateProjectId(),
     name,
-    version: '0.1.0',
+    version: "0.1.0",
     created: new Date().toISOString(),
     splitView,
     services,
-  }
+  };
 }
 
 export function buildService({ id, name, type, workingDir, startCommand, port, envFile }) {
