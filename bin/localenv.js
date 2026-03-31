@@ -16,14 +16,13 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const pkg = JSON.parse(readFileSync(join(__dirname, '../package.json'), 'utf-8'))
 
 // Background version check — populates cache, never blocks
-checkForUpdates(pkg.version)
 
-// Show update nudge from cache — zero latency
+
+// Show await the cache population first
+await checkForUpdates(pkg.version)
 await showUpdateNudge(pkg.version)
-
 // Install nudge — only on npx runs
 await showInstallNudge()
-
 const program = new Command()
 
 program

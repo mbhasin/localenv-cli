@@ -135,23 +135,32 @@ export async function showUpdateNudge(currentVersion) {
       }])
 
       if (update) {
-        console.log(chalk.dim('\n  Updating...\n'))
+        console.log(chalk.dim("\n  Updating...\n"));
         try {
-          execSync('npm install -g localenv-cli', { stdio: 'inherit' })
+          execSync("npm install -g localenv-cli", { stdio: "inherit" });
           console.log(
-            '\n  ' + chalk.hex('#c8f064')('✓') +
-            chalk.white(` Updated to ${cached.version}`) +
-            chalk.dim(' — restart to apply\n')
-          )
+            "\n  " +
+              chalk.hex("#c8f064")("✓") +
+              chalk.white(` Updated to ${cached.version}`) +
+              chalk.dim(" — restart to apply\n"),
+          );
           // Clear cache after update
-          try { fs.unlinkSync(CACHE_FILE) } catch {}
-          process.exit(0)
+          try {
+            fs.unlinkSync(CACHE_FILE);
+          } catch {}
+          process.exit(0);
         } catch {
-          console.log(chalk.dim('\n  Update failed — run manually:'))
-          console.log(chalk.white('  npm install -g localenv-cli\n'))
+          console.log(chalk.dim("\n  Update failed — run manually:"));
+          console.log(chalk.white("  npm install -g localenv-cli\n"));
         }
       } else {
-        console.log(chalk.dim(`\n  Skipping update. Run npm install -g localenv-cli to update manually.\n`))
+        console.log(
+          chalk.dim(
+            `\n  Skipping update. Run npm install -g localenv-cli to update manually.\n`,
+          ),
+        );
+        // give them a moment to read it, then continue
+        await new Promise((r) => setTimeout(r, 800));
       }
     }
   } catch {}
