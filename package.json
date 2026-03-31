@@ -1,0 +1,36 @@
+{
+  "name": "localenv-cli",
+  "version": "1.1.1",
+  "description": "Your environment follows you.",
+  "type": "module",
+  "bin": {
+    "localenv": "./bin/localenv.js"
+  },
+  "scripts": {
+    "dev": "node bin/localenv.js",
+    "lint": "eslint src/"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "localenv",
+    "devops",
+    "orchestration",
+    "cli",
+    "developer-tools"
+  ],
+  "author": "LocalEnv <hello@localenv.com>",
+  "license": "MIT",
+  "homepage": "https://localenv.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mbhasin/localenv-cli"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "inquirer": "^9.2.0",
+    "ora": "^8.0.0"
+  }
+}
